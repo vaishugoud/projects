@@ -1,0 +1,44 @@
+import re
+
+# Sample dataset of emails/URLs
+emails = [
+    "Subject: Update your account immediately\nFrom: support@paypal-security.com\nClick here: http://paypal-security.com/login",
+    "Subject: Meeting Reminder\nFrom: hr@company.com\nLink: https://company.com/meeting",
+    "Subject: Urgent! Verify your bank account\nFrom: bank-alert@secure-bank-login.net\nClick: http://secure-bank-login.net",
+    "Subject: College Event Info\nFrom: events@university.edu\nVisit: https://university.edu/events"
+]
+
+# Defense: function to detect phishing patterns
+def detect_phishing(email_text):
+    phishing_signals = []
+
+    # Check for suspicious words
+    if re.search(r"(urgent|immediately|verify|update|account|login)", email_text, re.IGNORECASE):
+        phishing_signals.append("⚠️ Contains urgent/trigger words")
+
+    # Check for suspicious domains
+    if re.search(r"(security|verify|bank|paypal|secure)", email_text, re.IGNORECASE):
+        phishing_signals.append("⚠️ Suspicious domain/keyword found")
+
+    # Check for http (instead of https)
+    if "http://" in email_text:
+        phishing_signals.append("⚠️ Insecure HTTP link detected")
+
+    # Check for unusual characters in domain
+    if re.search(r"[@-]\w+\.\w+\.\w+", email_text):
+        phishing_signals.append("⚠️ Unusual/multi-level domain detected")
+
+    return phishing_signals
+
+
+# Run simulation
+for i, email in enumerate(emails, 1):
+    print(f"\n📧 Email {i}:")
+    print(email)
+    warnings = detect_phishing(email)
+    if warnings:
+        print("🔒 Defense System Flags:")
+        for w in warnings:
+            print("   ", w)
+    else:
+        print("✅ Looks safe")
